@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════════
+   คู่มือ Haru — สไตล์การ์ดปัดดูทีละใบ
+   หลักคิด: 1 ใบ = 1 เรื่อง = 1 หน้าจอ · รูปใหญ่ ตัวหนังสือน้อย
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --paper:  #FDFAF5;   /* กระดาษงาช้าง */
+  --ink:    #0F2B45;   /* น้ำเงินหมึก — หัวเรื่อง */
+  --body:   #3D5566;   /* เนื้อความ */
+  --coral:  #E8544E;   /* สีเน้นสีเดียวของแบรนด์ */
+  --blush:  #F8DCD8;   /* ปะการังจาง */
+  --mint:   #B9DED2;
+  --pale:   #FDF3F1;   /* พื้นการ์ดสลับ */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "IBM Plex Sans Thai", -apple-system, sans-serif;
+  color: var(--body);
+  background: var(--paper);
+  overflow: hidden;                 /* เลื่อนได้แค่ในเด็ค */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- แถบความคืบหน้าบนสุด ---------- */
+.bar {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 5;
+  background: var(--blush);
+}
+.bar span {
+  display: block; height: 100%; width: 0;
+  background: var(--coral); transition: width .25s ease;
+}
+
+/* ---------- ตัวเด็ค: เลื่อนแนวนอน หยุดทีละใบ ---------- */
+.deck {
+  display: flex; height: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.deck::-webkit-scrollbar { display: none; }
+.deck { scrollbar-width: none; }
+
+.card {
+  flex: 0 0 100%; height: 100%;
+  scroll-snap-align: center; scroll-snap-stop: always;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4vh;
+  padding: max(4vh, 24px) 24px calc(72px + env(safe-area-inset-bottom));
+  text-align: center;
+  overflow-y: auto;                 /* การ์ดที่เนื้อหายาว (สี/FAQ) เลื่อนในตัวเองได้ */
+}
+.card:nth-child(even) { background: var(--pale); }
+
+/* ---------- รูปใหญ่ประจำการ์ด ---------- */
+.art {
+  width: min(78vw, 46vh, 420px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px -22px rgba(15, 43, 69, .45);
+  background: #fff;
+}
+.art--sm { width: min(58vw, 30vh, 300px); }
+
+/* ---------- ตัวหนังสือ ---------- */
+.body { max-width: 34rem; }
+.tag {
+  display: inline-block; margin-bottom: 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  color: var(--coral); text-transform: uppercase;
+}
+.num {
+  display: grid; place-items: center;
+  width: 46px; height: 46px; margin: 0 auto 12px;
+  border-radius: 50%; background: var(--coral); color: #fff;
+  font-size: 22px; font-weight: 700; font-family: "Playfair Display", serif;
+}
+h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 5.4vw, 30px); line-height: 1.35;
+  font-weight: 700; color: var(--ink);
+}
+.card p {
+  margin: 0 0 8px;
+  font-size: clamp(15px, 3.9vw, 17px); line-height: 1.75;
+}
+.card p b { color: var(--ink); font-weight: 600; }
+.mini { font-size: 13px !important; color: #8A9AA6; }
+.hint {
+  display: inline-block; margin-top: 14px;
+  font-size: 14px; color: var(--coral); font-weight: 600;
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge { 0%,100% { transform: translateX(0) } 50% { transform: translateX(7px) } }
+
+/* ---------- ใบปก ---------- */
+/* 🪤 ใบนี้มี 3 ก้อนซ้อนกัน (โลโก้ + ข้อความ + รูป) ถ้าใช้ขนาดรูปเท่าใบอื่นจะล้นจอ
+   ต้องย่อทั้งโลโก้และรูปลง แล้วบีบช่องไฟ ไม่งั้นโลโก้โดนตัดหัว */
+.card--cover { gap: 2vh; }
+.card--cover .logo { width: min(38vw, 150px); }
+.card--cover .art  { width: min(60vw, 34vh, 300px); }
+
+/* ---------- ของ 6 ชิ้น ---------- */
+.six {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px;
+}
+.six li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.six img { width: 52px; height: 52px; object-fit: contain; }
+.six span { font-size: 13px; font-weight: 500; color: var(--ink); }
+
+/* ---------- ตารางสี 12 สี ---------- */
+.card--swatch { justify-content: flex-start; padding-top: 8vh; }
+.sw {
+  list-style: none; margin: 16px 0 12px; padding: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px;
+  text-align: left;
+}
+.sw li {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 500; color: var(--ink);
+}
+.sw i {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c); border: 1px solid var(--b, transparent);
+}
+.sw em { font-style: normal; font-size: 12px; color: #8A9AA6; margin-left: auto; }
+
+/* ---------- ใบปิดท้าย ---------- */
+.btn {
+  display: inline-block; margin: 14px 0 6px;
+  min-height: 46px; padding: 12px 26px;
+  border-radius: 999px; background: var(--coral); color: #fff;
+  font-size: 15px; font-weight: 600; text-decoration: none;
+}
+details {
+  margin: 18px auto 6px; max-width: 30rem;
+  text-align: left; border-top: 1px solid var(--blush);
+}
+summary {
+  cursor: pointer; padding: 14px 0; min-height: 44px;
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  text-align: center; list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: " ▾"; color: var(--coral); }
+details[open] summary::after { content: " ▴"; }
+dl { margin: 0 0 8px; }
+dt { font-weight: 600; color: var(--ink); font-size: 14.5px; margin-top: 12px; }
+dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.7; }
+
+/* ---------- จุดบอกตำแหน่ง + ปุ่มเลื่อน ---------- */
+.dots {
+  position: fixed; z-index: 5;
+  left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex; justify-content: center; gap: 7px;
+}
+.dots button {
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--blush); cursor: pointer; transition: all .2s ease;
+}
+.dots button[aria-current="true"] { background: var(--coral); width: 22px; border-radius: 4px; }
+
+.nav {
+  position: fixed; top: 50%; z-index: 5; transform: translateY(-50%);
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.9); color: var(--ink);
+  font-size: 26px; line-height: 1; cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgba(15,43,69,.4);
+  display: none;
+}
+.prev { left: 18px; } .next { right: 18px; }
+.nav[hidden] { display: none !important; }
+
+/* จอคอม: โชว์ปุ่มลูกศร + ขยายรูปให้เต็มตา */
+@media (min-width: 820px) {
+  .nav { display: grid; place-items: center; }
+  .card { flex-direction: row; gap: 56px; text-align: left; padding-inline: 8vw; }
+  .card .body { max-width: 26rem; }
+  .num, .card--cover .logo { margin-inline: 0; }
+  .card--cover, .card--swatch { flex-direction: column; text-align: center; }
+  .card--cover .logo { margin-inline: auto; }
+  .card--swatch .body { max-width: 34rem; }
+  .art { width: min(38vw, 62vh); }
+}
+
+/* คนที่ตั้งค่าไม่เอาการเคลื่อนไหว */
+@media (prefers-reduced-motion: reduce) {
+  .deck { scroll-behavior: auto; }
+  .hint { animation: none; }
+  .bar span { transition: none; }
+}

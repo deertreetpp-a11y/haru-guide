@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คู่มือชุดสีน้ำ Haru</title>
+<meta name="description" content="คู่มือใช้งานชุดสีน้ำพกพา Haru — ปัดดูทีละใบ จบใน 2 นาที">
+<meta property="og:title" content="คู่มือชุดสีน้ำ Haru">
+<meta property="og:description" content="ปัดดูทีละใบ จบใน 2 นาที">
+<meta property="og:image" content="assets/cards/01-welcome.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     คู่มือ Haru — แบบ "การ์ดปัดดูทีละใบ"
+     วิธีแก้เนื้อหา: การ์ดแต่ละใบคือ <article class="card"> หนึ่งก้อน
+       · รูป      = <img src="assets/cards/xx.png">
+       · หัวข้อ    = <h2>
+       · คำอธิบาย = <p>  ← เขียนสั้นที่สุด 1-2 บรรทัดพอ ห้ามยาว
+     เพิ่ม/ลบการ์ด = เพิ่ม/ลบ <article> ทั้งก้อน จุดข้างล่างปรับตามเอง
+     ═══════════════════════════════════════════════════════════════ -->
+
+<div class="bar"><span id="bar"></span></div>
+
+<main id="deck" class="deck">
+
+  <!-- 1 · ปก -->
+  <article class="card card--cover">
+    <img class="logo" src="assets/logo-haru.png" alt="Haru">
+    <div class="body">
+      <h2>คู่มือ 2 นาที</h2>
+      <p>ปัดไปทางซ้ายเพื่อดูใบถัดไป</p>
+      <span class="hint">ปัด →</span>
+    </div>
+    <img class="art" src="assets/cards/01-welcome.jpg" alt="กล่องสีน้ำ Haru เปิดฝาวางบนโต๊ะ" loading="eager">
+  </article>
+
+  <!-- 2 · ในกล่องมีอะไร -->
+  <article class="card">
+    <img class="art" src="assets/cards/02-whats-inside.jpg" alt="อุปกรณ์ 6 ชิ้นในกล่อง" loading="lazy">
+    <div class="body">
+      <span class="tag">ในกล่องมี 6 ชิ้น</span>
+      <h2>ครบแล้ว ไม่ต้องซื้อเพิ่ม</h2>
+      <ul class="six">
+        <li><img src="assets/icons/Wooden-Palette.png" alt=""><span>จานสีไม้</span></li>
+        <li><img src="assets/icons/12-Paints.png" alt=""><span>สี 12 สี</span></li>
+        <li><img src="assets/icons/Waterbrush.png" alt=""><span>พู่กันน้ำ</span></li>
+        <li><img src="assets/icons/Sketchbook.png" alt=""><span>สมุดวาด</span></li>
+        <li><img src="assets/icons/Art-Clip.png" alt=""><span>คลิปหนีบ</span></li>
+        <li><img src="assets/icons/Wristband.png" alt=""><span>ริสต์แบนด์</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 3-6 · 4 ขั้นตอน -->
+  <article class="card">
+    <img class="art" src="assets/cards/03-step-open.jpg" alt="มือเปิดฝากล่องสีน้ำ" loading="lazy">
+    <div class="body">
+      <span class="num">1</span>
+      <h2>เปิดฝา</h2>
+      <p>สีพร้อมใช้อยู่แล้ว ไม่ต้องเตรียมอะไร</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="art" src="assets/cards/04-step-water.jpg" alt="มือบีบพู่กันน้ำหยดลงจานสี" loading="lazy">
+    <div class="body">
+      <span class="num">2</span>
+      <h2>บีบน้ำใส่จานสี</h2>
+      <p>เติมน้ำในด้ามพู่กันก่อน แล้วบีบเบา ๆ<br>ไม่ต้องหาแก้ว ไม่ต้องหาอ่างน้ำ</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="art" src="assets/cards/05-step-paint.jpg" alt="มือระบายสีชมพูลงบนสมุด" loading="lazy">
+    <div class="body">
+      <span class="num">3</span>
+      <h2>แตะสี แล้วระบาย</h2>
+      <p>ไม่ต้องวาดให้เหมือนของจริง<br>เหมือนความรู้สึกตอนนั้นก็พอ</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="art" src="assets/cards/06-step-close.jpg" alt="มือปิดฝากล่อง" loading="lazy">
+    <div class="body">
+      <span class="num">4</span>
+      <h2>ปิดฝาแล้วไปต่อ</h2>
+      <p>สีแห้งเองในกล่อง เก็บใส่กระเป๋าได้เลย</p>
+    </div>
+  </article>
+
+  <!-- 7-9 · เทคนิค 3 อย่าง -->
+  <article class="card">
+    <img class="art" src="assets/cards/07-wet-on-dry.jpg" alt="รอยแปรงขอบคมบนกระดาษแห้ง" loading="lazy">
+    <div class="body">
+      <span class="tag">เทคนิค 1</span>
+      <h2>ระบายบนกระดาษแห้ง</h2>
+      <p>ได้ขอบคม ควบคุมรูปทรงได้<br><b>ใช้ตอน:</b> วาดกลีบดอก ใบไม้ เส้นขอบ</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="art" src="assets/cards/08-wet-on-wet.jpg" alt="สองสีซึมกลืนกันบนกระดาษเปียก" loading="lazy">
+    <div class="body">
+      <span class="tag">เทคนิค 2</span>
+      <h2>ระบายบนกระดาษเปียก</h2>
+      <p>สีจะซึมกลืนกันเอง นุ่มฟุ้ง<br><b>ใช้ตอน:</b> วาดท้องฟ้า น้ำ พื้นหลัง</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="art" src="assets/cards/09-gradient.jpg" alt="แถบสีฟ้าไล่จากเข้มไปจาง" loading="lazy">
+    <div class="body">
+      <span class="tag">เทคนิค 3</span>
+      <h2>ไล่สีให้จางลง</h2>
+      <p>แตะสีก่อน แล้วค่อย ๆ เติมน้ำเพิ่ม<br><b>เคล็ดลับ:</b> น้ำเยอะ = สีอ่อน · น้ำน้อย = สีเข้ม</p>
+    </div>
+  </article>
+
+  <!-- 10-11 · ลองวาด 2 แบบ -->
+  <article class="card">
+    <img class="art" src="assets/cards/10-sakura-steps.jpg" alt="สอนวาดดอกซากุระ 3 ขั้น" loading="lazy">
+    <div class="body">
+      <span class="tag">ลองวาดที่ 1 · 5 นาที</span>
+      <h2>ดอกซากุระ</h2>
+      <p>แต้มกลม 5 จุดเป็นวง → ลากปลายกลีบให้แหลม → แต้มสีเข้มตรงกลาง</p>
+      <p class="mini">ใช้ Scarlet + Vermilion + Chinese White</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <img class="art" src="assets/cards/11-sky-steps.jpg" alt="สอนวาดท้องฟ้าไล่สี 3 ขั้น" loading="lazy">
+    <div class="body">
+      <span class="tag">ลองวาดที่ 2 · 5 นาที</span>
+      <h2>ท้องฟ้าไล่สี</h2>
+      <p>ทาน้ำเปล่าให้ทั่ว → แตะสีฟ้าแถวบน → เอียงกระดาษให้สีไหลลง</p>
+      <p class="mini">ใช้ Cerulean Blue + Cobalt Blue</p>
+    </div>
+  </article>
+
+  <!-- 12 · ดูแลรักษา -->
+  <article class="card">
+    <img class="art" src="assets/cards/12-care.jpg" alt="ล้างพู่กันในแก้วน้ำ" loading="lazy">
+    <div class="body">
+      <span class="tag">ดูแลรักษา</span>
+      <h2>เช็ดแล้วเก็บได้เลย</h2>
+      <p>เช็ดจานสีด้วยทิชชู่หมาด ๆ · สียังไม่แห้งก็ปิดฝาได้<br>เก็บในที่แห้ง พ้นแสงแดด</p>
+    </div>
+  </article>
+
+  <!-- 13 · สี 12 สี (การ์ดนี้ไม่มีรูป ตัวสวอตช์สีคือภาพในตัวเอง) -->
+  <article class="card card--swatch">
+    <div class="body">
+      <span class="tag">สีในชุด</span>
+      <h2>12 สี</h2>
+      <ul class="sw">
+        <!-- ⚠️ ค่าสีเป็น "ค่าประมาณ" จากชื่อสีมาตรฐานวงการสีน้ำ ยังไม่ได้วัดจากจานจริง
+             ถ้า Dear ถ่ายรูปจานสีจริงมา ให้ดูดค่าสีจริงมาแทนได้เลย -->
+        <li><i style="--c:#D8332E"></i>Scarlet<em>แดงสด</em></li>
+        <li><i style="--c:#E4572E"></i>Vermilion<em>แดงส้ม</em></li>
+        <li><i style="--c:#C99A3B"></i>Yellow Ochre<em>เหลืองดิน</em></li>
+        <li><i style="--c:#F2D53C"></i>Lemon Yellow<em>เหลืองมะนาว</em></li>
+        <li><i style="--c:#6E9C3F"></i>Sap Green<em>เขียวใบไม้</em></li>
+        <li><i style="--c:#2E8B72"></i>Viridian<em>เขียวหัวเป็ด</em></li>
+        <li><i style="--c:#2E86C1"></i>Cerulean Blue<em>ฟ้าสด</em></li>
+        <li><i style="--c:#2B4FA2"></i>Cobalt Blue<em>น้ำเงิน</em></li>
+        <li><i style="--c:#6B4C9A"></i>Violet<em>ม่วง</em></li>
+        <li><i style="--c:#6B4A34"></i>Vandyke Brown<em>น้ำตาล</em></li>
+        <li><i style="--c:#2B2B2B"></i>Lamp Black<em>ดำ</em></li>
+        <li><i style="--c:#F7F5EF;--b:#E3DCD2"></i>Chinese White<em>ขาว</em></li>
+      </ul>
+      <p class="mini">สีบนจอกับสีจริงอาจต่างกันเล็กน้อย</p>
+    </div>
+  </article>
+
+  <!-- 14 · ปิดท้าย + คำถามที่เจอบ่อย -->
+  <article class="card card--end">
+    <img class="art art--sm" src="assets/cards/13-share.jpg" alt="สมุดวาดเสร็จวางคู่กล่องสีน้ำ" loading="lazy">
+    <div class="body">
+      <h2>วาดเสร็จแล้วอวดหน่อย</h2>
+      <p>แท็ก <b>#HaruKit</b> ให้เราดูได้เลย</p>
+      <!-- TODO: Dear ใส่ลิงก์เพจ Facebook Haru แทน # -->
+      <a class="btn" href="#">เพจ Haru บน Facebook</a>
+
+      <details>
+        <summary>คำถามที่เจอบ่อย</summary>
+        <dl>
+          <dt>ไม่เคยวาดเลย ใช้ได้ไหม</dt>
+          <dd>ได้ ชุดนี้ทำมาเพื่อคนเริ่มต้นโดยเฉพาะ</dd>
+          <dt>สีแห้งในจานแล้ว ใช้ต่อได้ไหม</dt>
+          <dd>ได้ แค่แตะน้ำลงไปสีก็กลับมาใช้ได้เหมือนเดิม</dd>
+          <dt>ใช้กระดาษอื่นได้ไหม</dt>
+          <dd>ได้ แต่ควรเป็นกระดาษสำหรับสีน้ำ ไม่งั้นกระดาษจะย่น</dd>
+          <dt>ล้างพู่กันยังไง</dt>
+          <dd>บีบน้ำผ่านปลายพู่กันจนน้ำใส แล้วซับด้วยผ้าหรือทิชชู่</dd>
+          <dt>เก็บยังไงไม่ให้เสีย</dt>
+          <dd>ปิดฝาให้สนิท เก็บในที่แห้ง พ้นแสงแดด</dd>
+          <dt>เด็กใช้ได้ไหม</dt>
+          <dd>สำหรับผู้ใช้อายุ 15 ปีขึ้นไป ไม่ใช่ของเล่น เก็บให้พ้นมือเด็ก ห้ามรับประทาน</dd>
+        </dl>
+      </details>
+      <p class="mini">ผ่านมาตรฐานสีศิลปะ ASTM D-4236</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ปุ่มเลื่อน (โผล่เฉพาะจอคอม) + จุดบอกตำแหน่ง -->
+<button class="nav prev" id="prev" aria-label="ใบก่อนหน้า">‹</button>
+<button class="nav next" id="next" aria-label="ใบถัดไป">›</button>
+<nav class="dots" id="dots" aria-label="เลือกใบ"></nav>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var cards = deck.querySelectorAll('.card');
+  var dots = document.getElementById('dots');
+  var bar = document.getElementById('bar');
+
+  // --- จุดบอกตำแหน่ง สร้างตามจำนวนการ์ดจริง ---
+  cards.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'ใบที่ ' + (i + 1));
+    b.addEventListener('click', function () { go(i); });
+    dots.appendChild(b);
+  });
+
+  function index() { return Math.round(deck.scrollLeft / deck.clientWidth); }
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: 'smooth' });
+  }
+
+  function sync() {
+    var i = index();
+    dots.querySelectorAll('button').forEach(function (b, k) {
+      b.setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+    bar.style.width = ((i + 1) / cards.length * 100) + '%';
+    document.getElementById('prev').hidden = i === 0;
+    document.getElementById('next').hidden = i === cards.length - 1;
+  }
+  deck.addEventListener('scroll', function () {
+    clearTimeout(deck._t); deck._t = setTimeout(sync, 60);
+  });
+  sync();
+
+  document.getElementById('prev').addEventListener('click', function () { go(index() - 1); });
+  document.getElementById('next').addEventListener('click', function () { go(index() + 1); });
+  document.addEventListener('keydown', function (e) {
+    // 🪤 ต้อง preventDefault ไม่งั้นเบราว์เซอร์เลื่อนเองทีละนิด แล้วชนกับ scrollTo ของเรา
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); go(index() - 1); }
+  });
+
+  // รูปไหนโหลดไม่ขึ้น ให้ซ่อนไปเลย การ์ดจะได้ไม่มีกรอบรูปแตกค้าง
+  deck.querySelectorAll('img').forEach(function (im) {
+    im.addEventListener('error', function () { im.style.display = 'none'; });
+  });
+})();
+</script>
+</body>
+</html>
